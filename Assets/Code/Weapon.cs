@@ -92,10 +92,10 @@ namespace Code
         private bool TryGetBullet(out Bullet result)
         {
             int candidate = -1;
-            
+            result = default;
+
             if (_bullets == null)
             {
-                result = default;
                 return false;
             }
 
@@ -118,7 +118,6 @@ namespace Code
 
             if (candidate == -1)
             {
-                result = default;
                 return false;
             }
 

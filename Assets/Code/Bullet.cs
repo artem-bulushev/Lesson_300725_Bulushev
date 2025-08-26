@@ -45,14 +45,12 @@ namespace Code
             {
                 return;
             }
-            
+
             Destroy(gameObject);
         }
 
         private void OnCollisionEnter(Collision other)
         {
-            Destroy(gameObject);
-
             if (other.collider.TryGetComponent(out HealthController health))
             {
                 if (health.CanTakeDamage(_damage))
@@ -66,14 +64,8 @@ namespace Code
                 }
                 
                 rigidbody.AddForce(_rigidbody.velocity * Force, ForceMode.Impulse);
+                Destroy(gameObject);
             }
-        }
-
-        public void Sleep()
-        {
-            _rigidbody.Sleep();
-            gameObject.SetActive(false);
-            IsActive = false;
         }
 
         public void Run(Vector3 path, Vector3 startPosition)
@@ -83,6 +75,13 @@ namespace Code
             _rigidbody.WakeUp();
             _rigidbody.AddForce(path);
             IsActive = true;
+        }
+
+        public void Sleep()
+        {
+            _rigidbody.Sleep();
+            gameObject.SetActive(false);
+            IsActive = false;
         }
     }
 }

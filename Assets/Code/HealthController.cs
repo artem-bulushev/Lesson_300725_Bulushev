@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 namespace Code
@@ -8,15 +7,9 @@ namespace Code
     {
         [SerializeField] private float _health = 3.0f;
         [SerializeField] private float _lifeTime = 5.0f;
+        [SerializeField] private float _colorChangeTime = 1.0f;
 
-        private float _maxHp;
         private bool _isAlive = true;
-
-
-        private void Start()
-        {
-            _maxHp = _health;
-        }
 
         public bool CanTakeDamage(float damage)
         {
@@ -37,35 +30,16 @@ namespace Code
             return true;
         }
 
-        public bool CanAddHealth()
-        {
-            if (_isAlive == false)
-            {
-                return false;
-            }
-
-            if (_health >= _maxHp)
-            {
-                return false;
-            }
-
-            float health = _health + _maxHp * 0.25f;
-
-            _health = Mathf.Min(health, _maxHp);
-            
-            return true;
-        }
-
         private IEnumerator Die()
         {
             var component = GetComponent<Renderer>();
             
             component.material.color = Color.red;
-            yield return new WaitForSeconds(1.0f);
+            yield return new WaitForSeconds(_colorChangeTime);
             component.material.color = Color.green;
-            yield return new WaitForSeconds(1.0f);
+            yield return new WaitForSeconds(_colorChangeTime);
             component.material.color = Color.red;
-            yield return new WaitForSeconds(1.0f);
+            yield return new WaitForSeconds(_colorChangeTime);
             component.material.color = Color.magenta;
 
 
