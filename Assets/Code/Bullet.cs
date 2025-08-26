@@ -51,6 +51,8 @@ namespace Code
 
         private void OnCollisionEnter(Collision other)
         {
+            Destroy(gameObject);
+
             if (other.collider.TryGetComponent(out HealthController health))
             {
                 if (health.CanTakeDamage(_damage))
@@ -64,7 +66,6 @@ namespace Code
                 }
                 
                 rigidbody.AddForce(_rigidbody.velocity * Force, ForceMode.Impulse);
-                Destroy(gameObject);
             }
         }
 
